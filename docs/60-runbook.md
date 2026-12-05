@@ -88,6 +88,29 @@ curl -sI https://www.naindev.com/casos/stealth-3d-ai | grep -iE "^(HTTP|location
 Keep the Astro redirects in `astro.config.mjs` as a fallback: they still serve
 the same targets if a rule is removed. If the redirect map changes, update both.
 
+### Search Console: expected non-indexed URLs
+
+Audit of the `naindev.com` domain property on 2026-12-04 (108 indexed, 121 not
+indexed). Every group below is expected; do not "fix" them without an owner
+decision.
+
+| Search Console reason | URLs | Why it is expected |
+| :--- | :--- | :--- |
+| Excluded by `noindex` | `/tecnologia/*`, `/en/technology/*` | `src/pages/tecnologia/[tech].astro` sets `noindex, follow` (spec 002 keeps existing noindex pages excluded) |
+| Excluded by `noindex` | `/casos/*`, `/en/case-studies/*` and the technology routes tied to them | Retired case studies served as `noindex` redirect documents (spec 007, CASE-004, CASE-005) |
+| Excluded by `noindex` | `/trabajo/parametricad-ai/`, `/en/work/nain3d-conformance-gateway/`, `/trabajo/` | Redirect documents to the products band and to `/#selected-work` (changelog DF-038, ADR-0016) |
+| Excluded by `noindex` | `/recursos/gracias/`, `/en/resources/gracias/` | Thank-you page after the contact form (`noindex, nofollow`) |
+| Excluded by `noindex` | `/privacidad/`, `/en/privacy/` | `src/pages/privacidad.astro` sets `noindex, follow`; the reason is not recorded (OQ-021) |
+| Page with redirect | `http://`, apex, `index.html` and URLs without trailing slash | GitHub Pages and Cloudflare canonicalization |
+| Not found (404) | `/cdn-cgi/l/email-protection`, `/tecnologia`, crawler probes | Cloudflare e-mail obfuscation links and URLs that never existed |
+| Blocked by robots.txt | `crm.naindev.com/` | Private tool behind Cloudflare Access; it must stay out of the index |
+| Crawled, not indexed | `status.naindev.com/data/*.json` | Data files, not pages |
+| Alternate / duplicate | `?lang=`, `?mode=` and `http://` variants of subdomains | Google picked the `https` canonical |
+
+A real page that shows up as "Discovered, currently not indexed" (for example a
+new service page listed in the sitemap) only needs "Request indexing" in URL
+Inspection.
+
 ## Known limits
 
 - `public/_headers` is not processed by GitHub Pages; whether Cloudflare applies equivalent headers is unverified (B-004). The CSP is delivered as a meta tag. On 2026-10-13 production served static assets with `max-age=14400` and HTML with `max-age=600`; long-term caching of hashed `/_astro/` files needs the Cloudflare Cache Rule in B-016.
