@@ -25,5 +25,14 @@
     "order": 30,
     "status": "approved",
     "authorization": { "granted": true, "date": "2026-11-14", "evidence": "Owner's confirmation of 2026-11-14: permission to link the company website" }
+  },
+  {
+    "id": "irehma",
+    "name": "IREHMA",
+    "url": "https://irehma.com/",
+    "logo": { "src": "/assets/images/collaborators/irehma.webp", "width": 280, "height": 101 },
+    "order": 40,
+    "status": "approved",
+    "authorization": { "granted": true, "date": "2026-12-08", "evidence": "Owner's confirmation of 2026-12-08: client authorization to be listed and to link the company website" }
   }
 ]
