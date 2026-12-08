@@ -53,6 +53,8 @@ Status values: `Implemented` (released, evidence recorded in the spec handoff), 
 | SEO-023 | When any page is rendered, the `Person` `sameAs` shall not list the brand Facebook page. | specs/043-organization-facebook-page | Implemented (not deployed) |
 | SEO-024 | When any page is rendered, the `Person` `sameAs` shall also list the dev.to profile `https://dev.to/naindev`, once. | specs/next-seo-person-devto | Implemented (not deployed) |
 | SEO-025 | When any page is rendered, the `Organization` `sameAs` shall not list the personal dev.to profile. | specs/next-seo-person-devto | Implemented (not deployed) |
+| SEO-026 | When any page is rendered, the `Person` `sameAs` shall also list the Malt profile `https://www.malt.com/profile/aitornainmendozavallejo`, once. | specs/next-seo-person-malt | Implemented (not deployed) |
+| SEO-027 | When any page is rendered, the `Organization` `sameAs` shall not list the personal Malt profile. | specs/next-seo-person-malt | Implemented (not deployed) |
 | SEO-010 | When collection content declares a social image, the generated page shall refer to an existing asset; stale references shall use the collection default. | specs/002-search-brand-presentation | Implemented |
 
 ## English localization
