@@ -126,6 +126,21 @@ test('SEO-025: the Organization does not list the personal dev.to profile', asyn
   assert.ok(!organization.includes(DEVTO_PROFILE), DEVTO_PROFILE);
 });
 
+// See specs/next-seo-person-malt.
+const MALT_PROFILE = 'https://www.malt.com/profile/aitornainmendozavallejo';
+
+test('SEO-026: the Person lists the Malt freelancer profile once', async () => {
+  const component = await read('src/components/SEO.astro');
+  const person = component.match(/const personSchema = \{([\s\S]*?)\n\};/)?.[1] ?? '';
+  assert.equal(person.split(`"${MALT_PROFILE}"`).length - 1, 1);
+});
+
+test('SEO-027: the Organization does not list the personal Malt profile', async () => {
+  const component = await read('src/components/SEO.astro');
+  const organization = component.match(/const organizationSchema = \{([\s\S]*?)\n\};/)?.[1] ?? '';
+  assert.ok(!organization.includes('malt.com'), MALT_PROFILE);
+});
+
 test('SEO-013: the blog and service hubs drop the old positioning', async () => {
   for (const file of ['src/pages/blog/index.astro', 'src/pages/servicios/index.astro']) {
     const page = await read(file);

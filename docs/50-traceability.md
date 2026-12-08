@@ -127,6 +127,7 @@ Before the copy change, `scripts/offer-copy.test.mjs` failed 6 of 6 and the new 
 | SEO-020, SEO-021 | `scripts/seo-profile.test.mjs` tests of the same IDs | unit | Pass: local 2026-10-17 |
 | SEO-022, SEO-023 | `scripts/seo-profile.test.mjs` tests of the same IDs | unit | Pass: local 2026-10-18 |
 | SEO-024, SEO-025 | `scripts/seo-profile.test.mjs` tests of the same IDs (SEO-024 observed failing first) | unit | Pass: local 2026-11-21 |
+| SEO-026, SEO-027 | `scripts/seo-profile.test.mjs` tests of the same IDs (SEO-026 observed failing first) | unit | Pass: local 2026-12-08 |
 | SEO-018, SEO-019 | `scripts/seo-profile.test.mjs` tests of the same IDs | unit | Pass: local 2026-10-17 (full `npm run check` pending) |
 | SEO-011 to SEO-013 | `scripts/seo-profile.test.mjs` tests of the same IDs; `scripts/check-seo.mjs` keeps validating uniqueness and SEO-003 over `dist/` | unit + contract | Pass: local `npm run check` 2026-09-27 |
 | PRJ-004 | `scripts/profile-coherence.test.mjs` "PRJ-004: public live demos are linked from the catalog" | unit | Pass: local `npm run check` 2026-09-27 |
