@@ -45,6 +45,7 @@ Relevant changes, newest first. The project has no version tags; entries are gro
 
 ### Added
 
+- Next-contact-form (CTF-001 to CTF-017): a contact form for the contact page, relayed by a new Cloudflare Worker (`services/contact`) as one plain-text email to a fixed, secret inbox, with a challenge verified server-side, a honeypot, rate limits and no stored copy. The home contact section and the footer link to it. Not visible yet: it renders only when `PUBLIC_CONTACT_ENDPOINT` is set at build time, which waits for blockers B-032 to B-037. Runbook: `docs/06-runbook/contact-form.md`.
 - Next-collaborators-bar: IREHMA is listed again in the collaborators bar, now linked to https://irehma.com/, after the client confirmed its authorization on 2026-12-08.
 - Spec 051 (ECO-030): the suite bar lists the Playables site (`playables.naindev.com`) in the web games category.
 - Next-pwa-install: the site can be installed from the browser on Android and iOS. It publishes a web app manifest (`NainDev`), install icons generated from the brand mark, one of them maskable, and the iOS home-screen tags on every page in both languages. No service worker: nothing is cached.

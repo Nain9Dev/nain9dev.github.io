@@ -30,8 +30,14 @@ const isArticle = !!date;
 const isHome = Astro.url.pathname === '/';
 // The review intake origin is allowed to receive connections only when it is configured (specs/next-reviews-intake, REV-010).
 const reviewsEndpoint = import.meta.env.PUBLIC_REVIEWS_ENDPOINT;
-const connectSources = ["'self'", 'https://plausible.io', ...(reviewsEndpoint ? [new URL(reviewsEndpoint).origin] : [])].join(' ');
-const contentSecurityPolicy = `default-src 'self'; base-uri 'self'; connect-src ${connectSources}; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-src 'none'; img-src 'self' data: https:; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://plausible.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; upgrade-insecure-requests`;
+// The contact form relay and its challenge widget are allowed on the contact page only, and only when configured
+// (specs/next-contact-form, CTF-010 and CTF-016). The English page is generated from this one and keeps the policy.
+const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
+const challengeSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const onContactPage = Astro.url.pathname.replace(/\/$/, '') === '/contacto';
+const challengeSource = contactEndpoint && challengeSiteKey && onContactPage ? 'https://challenges.cloudflare.com' : '';
+const connectSources = ["'self'", 'https://plausible.io', ...(reviewsEndpoint ? [new URL(reviewsEndpoint).origin] : []), ...(contactEndpoint && onContactPage ? [new URL(contactEndpoint).origin] : [])].join(' ');
+const contentSecurityPolicy = `default-src 'self'; base-uri 'self'; connect-src ${connectSources}; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-src ${challengeSource || "'none'"}; img-src 'self' data: https:; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://plausible.io${challengeSource && ` ${challengeSource}`}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; upgrade-insecure-requests`;
 const siteURL = new URL('/', Astro.site || 'https://www.naindev.com').toString();
 const personId = `${siteURL}#person`;
 const organizationId = `${siteURL}#organization`;

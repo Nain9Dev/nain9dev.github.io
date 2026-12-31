@@ -1,6 +1,6 @@
 # Specification: Contact form that reaches the public inbox
 
-Status: Draft (ADR approved 2026-12-31; no code written and no infrastructure touched)
+Status: In progress (code and tests local; nothing is deployed or enabled until the `[H]` blockers B-032 to B-037 are done)
 
 ## Objective
 
@@ -69,8 +69,8 @@ Today the contact page offers a call, a "copy email" button and LinkedIn. The fo
 
 ## Session state
 
-- Last updated: 2026-12-31, design session
-- Done: `spec.md`, `plan.md`, `tasks.md`; `docs/30-decisions/ADR-next-contact-form.md` approved by the owner on 2026-12-31; open questions OQ-022 to OQ-026 and blockers B-032 to B-036 registered (agent part of T-001). Branch `docs/contact-form-spec`, cut from `main`, uncommitted.
-- Verified: the facts the design rests on (existing contact page, CSP, review Worker pattern, blockers B-013 and B-018 to B-021) were read from the repository; the email-sending behaviour of the platform was read from its documentation, not tested.
-- Next: owner answers OQ-022, OQ-023 and OQ-026 to close T-001; then T-002 (it needs none of them).
-- Blocked: T-003 on OQ-023; T-007 to T-009 on B-032 to B-035.
+- Last updated: 2026-12-31, implementation session
+- Done: spec, plan, tasks and the approved ADR (branch `docs/contact-form-spec`); on `feat/contact-form`, T-002 to T-006: Worker (`services/contact`, 15 tests), form on the contact page behind `PUBLIC_CONTACT_ENDPOINT`, challenge widget behind `PUBLIC_TURNSTILE_SITE_KEY`, links from the home and the footer, CSP scoped to the contact page, English strings accepted through the translation workflow, runbook with the privacy draft, tests registered in `npm run check`.
+- Verified: `npm run check` passes with the variables unset (the built site is unchanged). With both variables set, both locales build with the form, the CSP and the links. End to end in the browser against the real handler on a local HTTP server with an in-memory store and a recording mail binding: empty submit showed the four field errors and moved focus to the first field, the widget script loaded only after the first interaction, a valid message was relayed once as plain text with the visitor as `Reply-To`, the confirmation took focus, no console or CSP errors. Not verified: the real email-sending binding, the real challenge verification and delivery to the inbox (they need B-032 to B-037).
+- Next: owner reviews the texts (OQ-023), confirms the hostname (OQ-022) and the inbox (OQ-026), then T-007 to T-009; T-010 closes the feature and consolidates CTF-001 to CTF-017 into `docs/10-requirements.md` and `docs/50-traceability.md`.
+- Blocked: enabling the form on B-032 to B-037.

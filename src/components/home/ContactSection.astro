@@ -1,6 +1,9 @@
 ---
 // ContactSection.astro
 import Quiet from './Quiet.astro';
+
+// The contact form lives on the contact page (specs/next-contact-form, CTF-014); the home only links to it when it exists.
+const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
 ---
 <section class="section contact-section" id="contact">
   <div class="shell contact-panel" data-reveal>
@@ -14,6 +17,7 @@ import Quiet from './Quiet.astro';
         href="https://calendly.com/aitornainmendozavallejo-ksez/30min" target="_blank" rel="noopener noreferrer">Agendar llamada gratuita</a>
       {/* The address is split so Cloudflare email obfuscation finds nothing to rewrite (MAIL-006). */}
       <button class="button button-secondary" type="button" data-copy-email data-email-user="contact" data-email-domain="naindev.com">Copiar email</button>
+      {contactEndpoint && <a class="button button-outline" href="/contacto/#mensaje">Escribirme un mensaje</a>}
       <p class="copy-status" data-copy-status role="status"></p>
     </div>
   </div>
