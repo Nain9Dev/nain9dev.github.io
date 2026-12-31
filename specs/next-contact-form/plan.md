@@ -27,7 +27,7 @@ flowchart LR
 
 ## Data model changes
 
-None. The service persists no entity; the rate-limit counters are transient keys. `docs/21-data-model.md` gains one line stating that.
+None. The service persists no entity; the rate-limit counters are transient keys.
 
 ## Proposed user-visible texts (Spanish; pending owner approval)
 

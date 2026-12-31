@@ -4,6 +4,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Quiet from '../../components/home/Quiet.astro';
 import '../../styles/inner.css';
+
+// Origin of the contact form relay (specs/next-contact-form). Unset = the page keeps its three ways and nothing else.
+const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT?.replace(/\/$/, '');
+// Public site key of the challenge widget (CTF-016). Unset = the form is sent without a challenge token.
+const challengeSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 
 <BaseLayout title="Contacto | NainDev" description="Una llamada de 30 minutos para ver tu caso: agenda una llamada gratuita, escribe por correo o contacta por LinkedIn. Disponible a tiempo parcial y en remoto.">
@@ -44,6 +49,187 @@ import '../../styles/inner.css';
           <a class="button button-outline card-action" href="https://www.linkedin.com/in/aitor-nain-mendoza-vallejo/" target="_blank" rel="noopener noreferrer">Ver el perfil</a>
         </article>
       </div>
+
+      {contactEndpoint && (
+        <section class="contact-form" id="mensaje" data-contact-form data-endpoint={contactEndpoint} data-site-key={challengeSiteKey} aria-labelledby="contact-form-title" hidden>
+          <h2 class="service-group-title" id="contact-form-title">O escríbeme desde aquí</h2>
+          <p>Cuéntame qué necesitas. Te respondo por correo a la dirección que indiques.</p>
+
+          <form novalidate>
+            <label for="contact-name">Nombre</label>
+            <input id="contact-name" name="name" type="text" maxlength="80" required autocomplete="name" aria-describedby="contact-name-error">
+            <p class="contact-field-error" id="contact-name-error" data-error-for="name" hidden>Escribe tu nombre.</p>
+
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" maxlength="254" required autocomplete="email" aria-describedby="contact-email-error">
+            <p class="contact-field-error" id="contact-email-error" data-error-for="email" hidden>Escribe un email válido para que pueda responderte.</p>
+
+            <label for="contact-company">Empresa (opcional)</label>
+            <input id="contact-company" name="company" type="text" maxlength="120" autocomplete="organization">
+
+            <label for="contact-message">Mensaje</label>
+            <textarea id="contact-message" name="message" rows="8" minlength="20" maxlength="4000" required aria-describedby="contact-message-error contact-message-note"></textarea>
+            <p class="contact-field-error" id="contact-message-error" data-error-for="message" hidden>Escribe un mensaje de entre 20 y 4.000 caracteres.</p>
+            <p class="contact-note" id="contact-message-note">Solo texto: el formulario no admite archivos. Si necesitas adjuntar algo, usa el correo.</p>
+
+            <div class="contact-trap" aria-hidden="true">
+              <label for="contact-website">No rellenes este campo</label>
+              <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="contact-consent">
+              <input name="acknowledged" type="checkbox" required aria-describedby="contact-acknowledged-error">
+              <span>He leído la <a href="/privacidad/">política de privacidad</a> y acepto que uses estos datos para responderme.</span>
+            </label>
+            <p class="contact-field-error" id="contact-acknowledged-error" data-error-for="acknowledged" hidden>Marca esta casilla para poder enviar el mensaje.</p>
+
+            {challengeSiteKey && <div class="contact-challenge" data-challenge></div>}
+
+            <div data-form-status role="alert">
+              <p data-state="error-fields" hidden>Revisa los campos marcados.</p>
+              <p data-state="error-rate" hidden>Has hecho demasiados intentos. Prueba de nuevo dentro de una hora.</p>
+              <p data-state="error-challenge" hidden>No se ha completado la comprobación de seguridad. Espera a que termine y vuelve a enviar.</p>
+              <p data-state="error" hidden>No he podido enviar tu mensaje. Inténtalo de nuevo o copia mi correo con el botón de arriba y escríbeme directamente.</p>
+            </div>
+            <button class="button button-primary" type="submit">Enviar mensaje</button>
+          </form>
+
+          <p data-state="success" role="status" tabindex="-1" hidden>Mensaje enviado. Te responderé por correo.</p>
+        </section>
+      )}
     </div>
   </main>
 </BaseLayout>
+
+{contactEndpoint && (
+  <style is:global>
+    .contact-form { max-width: 46rem; margin-top: 3rem; scroll-margin-top: 6rem; }
+    .contact-form form { display: grid; gap: 0.6rem; margin-top: 1.5rem; }
+    .contact-form label { font-weight: 600; margin-top: 0.6rem; }
+    .contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea {
+      width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--color-line-strong); border-radius: 0.6rem;
+      background: var(--color-surface); color: inherit; font: inherit;
+    }
+    .contact-form [aria-invalid="true"] { border-color: currentColor; border-width: 2px; }
+    .contact-form .contact-field-error, .contact-form [data-form-status] p { margin: 0; padding-left: 0.6rem; border-left: 3px solid currentColor; font-weight: 600; }
+    .contact-form .contact-note { margin: 0; color: var(--color-text-muted); font-size: 0.9rem; }
+    .contact-form .contact-consent { display: flex; gap: 0.7rem; align-items: flex-start; font-weight: 400; }
+    .contact-form .contact-consent input { margin-top: 0.3rem; }
+    .contact-form .contact-consent a { text-decoration: underline; }
+    .contact-form .contact-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .contact-form .contact-challenge { min-height: 65px; margin-top: 0.6rem; }
+    .contact-form button[type="submit"] { margin-top: 1rem; justify-self: start; }
+    .contact-form [data-state="success"] { margin-top: 1.5rem; font-weight: 600; }
+  </style>
+)}
+
+{contactEndpoint && (
+  <script is:inline>
+    (function () {
+      var root = document.querySelector('[data-contact-form]');
+      if (!root) return;
+      root.hidden = false;
+      var endpoint = root.getAttribute('data-endpoint');
+      var siteKey = root.getAttribute('data-site-key');
+      var form = root.querySelector('form');
+      var button = form.querySelector('button[type="submit"]');
+      var status = root.querySelector('[data-form-status]');
+      var challengeBox = root.querySelector('[data-challenge]');
+      var challengeToken = '';
+      var widgetId = null;
+      var field = function (name) { return form.elements[name]; };
+
+      var rules = {
+        name: function () { return field('name').value.trim().length >= 2; },
+        email: function () { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field('email').value.trim()); },
+        message: function () { var length = field('message').value.trim().length; return length >= 20 && length <= 4000; },
+        acknowledged: function () { return field('acknowledged').checked === true; }
+      };
+      var showStatus = function (name) {
+        status.querySelectorAll('[data-state]').forEach(function (element) {
+          element.hidden = element.getAttribute('data-state') !== name;
+        });
+      };
+      var setError = function (name, invalid) {
+        root.querySelector('[data-error-for="' + name + '"]').hidden = !invalid;
+        if (invalid) field(name).setAttribute('aria-invalid', 'true');
+        else field(name).removeAttribute('aria-invalid');
+      };
+      var firstInvalid = function () {
+        var first = null;
+        Object.keys(rules).forEach(function (name) {
+          var invalid = !rules[name]();
+          setError(name, invalid);
+          if (invalid && !first) first = field(name);
+        });
+        return first;
+      };
+
+      // The widget script is fetched only when the visitor starts using the form, so the page load does not pay for it.
+      var loadChallenge = function () {
+        if (!siteKey || !challengeBox) return;
+        var script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.onload = function () {
+          widgetId = window.turnstile.render(challengeBox, {
+            sitekey: siteKey,
+            callback: function (token) { challengeToken = token; },
+            'expired-callback': function () { challengeToken = ''; },
+            'error-callback': function () { challengeToken = ''; }
+          });
+        };
+        document.head.appendChild(script);
+      };
+      form.addEventListener('focusin', loadChallenge, { once: true });
+
+      var fail = function (code, body) {
+        button.disabled = false;
+        // A challenge token is single use: ask for a fresh one before the next attempt.
+        challengeToken = '';
+        if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
+        if (code === 422 && Array.isArray(body.fields)) {
+          body.fields.forEach(function (name) { if (rules[name]) setError(name, true); });
+        }
+        showStatus(code === 422 ? 'error-fields' : code === 429 ? 'error-rate' : body.error === 'challenge_failed' ? 'error-challenge' : 'error');
+      };
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        showStatus(null);
+        var invalid = firstInvalid();
+        if (invalid) { showStatus('error-fields'); invalid.focus(); return; }
+        if (siteKey && !challengeToken) { showStatus('error-challenge'); return; }
+
+        var payload = {
+          name: field('name').value,
+          email: field('email').value,
+          message: field('message').value,
+          acknowledged: true,
+          website: field('website').value
+        };
+        if (field('company').value.trim() !== '') payload.company = field('company').value;
+        if (siteKey) payload.challenge = challengeToken;
+
+        button.disabled = true;
+        fetch(endpoint + '/v1/messages', {
+          method: 'POST',
+          credentials: 'omit',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (response) {
+            if (response.status === 201) {
+              form.hidden = true;
+              var success = root.querySelector('[data-state="success"]');
+              success.hidden = false;
+              success.focus();
+              return null;
+            }
+            return response.json().catch(function () { return {}; }).then(function (body) { fail(response.status, body); });
+          })
+          .catch(function () { fail(0, {}); });
+      });
+    })();
+  </script>
+)}
