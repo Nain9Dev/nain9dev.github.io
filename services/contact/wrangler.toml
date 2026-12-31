@@ -1,0 +1,33 @@
+# Cloudflare Worker for the contact form relay (specs/next-contact-form, ADR-next-contact-form).
+# Not deployed yet: it needs blockers B-032 to B-037 in docs/41-blockers.md.
+name = "naindev-contact"
+main = "src/worker.mjs"
+compatibility_date = "2026-10-01"
+
+# Only the custom domain serves the Worker; no second public workers.dev address.
+workers_dev = false
+
+# B-032: deploying creates the DNS record for this hostname (the hostname must not already have a CNAME).
+# The hostname is the proposal of OQ-022 until the owner confirms it.
+[[routes]]
+pattern = "forms.naindev.com"
+custom_domain = true
+
+[vars]
+ALLOWED_ORIGIN = "https://www.naindev.com"
+# Sender shown in the owner's inbox. The domain must be onboarded for sending (B-033).
+CONTACT_SENDER = "web@naindev.com"
+
+# B-033: no destination is declared here on purpose. The inbox is the secret CONTACT_DESTINATION,
+# so it never appears in this public repository; it must be a verified destination of the account.
+[[send_email]]
+name = "EMAIL"
+
+# Rate-limit counters only. Create it with `npx wrangler kv namespace create CONTACT` and paste its id here.
+[[kv_namespaces]]
+binding = "CONTACT"
+id = "REPLACE_WITH_THE_NAMESPACE_ID"
+
+# Secrets are never stored here. After the first deploy:
+#   npx wrangler secret put CONTACT_DESTINATION
+#   npx wrangler secret put TURNSTILE_SECRET

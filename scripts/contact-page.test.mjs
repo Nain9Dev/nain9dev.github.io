@@ -42,6 +42,18 @@ test('DF-024: the approved texts, three ways to reach the owner and nothing else
   assert.match(en, /Copy email/);
 });
 
+test('CTF-001, CTF-014: the form and the links to it are built only when the endpoint is configured', async () => {
+  const enabled = Boolean(process.env.PUBLIC_CONTACT_ENDPOINT);
+  for (const file of ['dist/contacto/index.html', 'dist/en/contact/index.html']) {
+    const page = await read(file);
+    assert.equal(/data-contact-form/.test(page), enabled, `${file}: form`);
+    assert.equal(/challenges\.cloudflare\.com/.test(page), enabled && Boolean(process.env.PUBLIC_TURNSTILE_SITE_KEY), `${file}: challenge provider`);
+  }
+  for (const file of ['dist/index.html', 'dist/en/index.html']) {
+    assert.equal(/#mensaje"/.test(await read(file)), enabled, `${file}: link to the form`);
+  }
+});
+
 test('DF-024: the call, the copy button and LinkedIn are there; no address, no mailto, no WhatsApp', async () => {
   for (const file of ['dist/contacto/index.html', 'dist/en/contact/index.html']) {
     const page = await read(file);
