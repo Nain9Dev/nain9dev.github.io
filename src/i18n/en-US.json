@@ -9763,5 +9763,95 @@
     "source": "Clientes y colaboradores",
     "target": "Clients and collaborators",
     "status": "reviewed"
+  },
+  "07cd5f4864db3d65e9cfdbdc343e82bcbb7d319df8827321d177e7058525d4f0": {
+    "source": "Empresa (opcional)",
+    "target": "Company (optional)",
+    "status": "reviewed"
+  },
+  "3f3e25661c0d23642309b557b44cd00e8a6d2741fe3a57aa65f29d83bb044028": {
+    "source": "No he podido enviar tu mensaje. Inténtalo de nuevo o copia mi correo con el botón de arriba y escríbeme directamente.",
+    "target": "I could not send your message. Try again, or copy my email with the button above and write to me directly.",
+    "status": "reviewed"
+  },
+  "561262908ba7388f29b00d6d28e4f05c4cb27be116fb5f910aa86783cd000082": {
+    "source": "Escribe un mensaje de entre 20 y 4.000 caracteres.",
+    "target": "Write a message of 20 to 4,000 characters.",
+    "status": "reviewed"
+  },
+  "562bb15757a8b593d6fdc812b0767c0e198bf7d8e19157933110de09c9db9012": {
+    "source": "Nombre",
+    "target": "Name",
+    "status": "reviewed"
+  },
+  "716ae2f8f4673e62b819da5341816d04d1dc82ea5ed5f30a3fcd09ff5a660076": {
+    "source": "O escríbeme desde aquí",
+    "target": "Or write to me from here",
+    "status": "reviewed"
+  },
+  "83b6e630f958f56eea870b158f453f7adf208da2c99f76bd637bedd6eaf9e85e": {
+    "source": "Mensaje enviado. Te responderé por correo.",
+    "target": "Message sent. I will reply by email.",
+    "status": "reviewed"
+  },
+  "8d31f3bd957cbea1cbd095e7c3c438b13865af5d5903c37fd1068205f3eeabc8": {
+    "source": "Enviar mensaje",
+    "target": "Send message",
+    "status": "reviewed"
+  },
+  "969ccbd3cf6300ecd5c880459d81ae9027df7517563184a1b8b15282db230621": {
+    "source": "Email",
+    "target": "Email",
+    "status": "reviewed"
+  },
+  "9a62cfd3df064efbbdc6311615bc60daef269ad4fdead85b19ddf6d02a80cadb": {
+    "source": "Solo texto: el formulario no admite archivos. Si necesitas adjuntar algo, usa el correo.",
+    "target": "Text only: the form does not accept files. If you need to attach something, use email.",
+    "status": "reviewed"
+  },
+  "ab91a5a2ab9608c9cc58c91bd8cbe3f86ca959274abe989d5b6565f772195e88": {
+    "source": "Marca esta casilla para poder enviar el mensaje.",
+    "target": "Check this box to send the message.",
+    "status": "reviewed"
+  },
+  "acad325130a7af7d431caf94e38a21fe5f1129201c0b435019d878ced66b5d5b": {
+    "source": "No se ha completado la comprobación de seguridad. Espera a que termine y vuelve a enviar.",
+    "target": "The security check has not finished. Wait for it to complete and send again.",
+    "status": "reviewed"
+  },
+  "b533a0d52482b266ff0ba771c9aea0ba8fbe86d646860535dc86ec8bd1dc60c1": {
+    "source": "Escribe tu nombre.",
+    "target": "Enter your name.",
+    "status": "reviewed"
+  },
+  "c2479db127c24d3b8e4bd33177e158ac5439dd3015dac5ca32bb6fa5defba894": {
+    "source": "Escribirme un mensaje",
+    "target": "Send me a message",
+    "status": "reviewed"
+  },
+  "c44851c7fce9abff2d84c93e3a14cc6e01ba95a15b85e962eb75c23669c18a16": {
+    "source": "He leído la ⟦0⟧política de privacidad⟦/0⟧ y acepto que uses estos datos para responderme.",
+    "target": "I have read the ⟦0⟧privacy policy⟦/0⟧ and agree to your using this data to reply to me.",
+    "status": "reviewed"
+  },
+  "c690c9b871f2eb4f9bef0130662c8b0a6fb49f661dfdb1a44efefbba60926ea7": {
+    "source": "Escribe un email válido para que pueda responderte.",
+    "target": "Enter a valid email address so I can reply.",
+    "status": "reviewed"
+  },
+  "c7252d912a025b746703a052de80f39c94b3df5d77e96d6ee4cbb3b7fc83b4d1": {
+    "source": "Revisa los campos marcados.",
+    "target": "Check the highlighted fields.",
+    "status": "reviewed"
+  },
+  "d2af31712ead041468c1c6fa4c76565c5ce0f9b193100739ff51b907e4e38138": {
+    "source": "Mensaje",
+    "target": "Message",
+    "status": "reviewed"
+  },
+  "ff0af04c34a0d0fd4ceff3aeea5f407e97f6daaef1a2d7b686029398c8f5cde2": {
+    "source": "Cuéntame qué necesitas. Te respondo por correo a la dirección que indiques.",
+    "target": "Tell me what you need. I will reply by email to the address you give.",
+    "status": "reviewed"
   }
 }
